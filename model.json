@@ -1,0 +1,443 @@
+{
+  "Klase": [
+    {
+      "Klasa": "TerminNastave",
+      "Atributi": [
+        {
+          "anotacije": [
+            {
+              "anotacija": "@Id"
+            }
+          ],
+          "tip": "long",
+          "ime": "Id"
+        },
+        {
+          "tip": "date",
+          "ime": "pocetak"
+        },
+        {
+          "tip": "date",
+          "ime": "kraj"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "TipNastave"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "OneToMany",
+          "Povezana Klasa": "Angazovanje"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "ManyToOne",
+          "Povezana Klasa": "RealizacijaPredmeta"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "ManyToOne",
+          "Povezana Klasa": "NastavniMaterijal"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "RealizacijaPredmeta",
+      "Atributi": [
+        {
+          "anotacije": [
+            {
+              "anotacija": "@Id"
+            }
+          ],
+          "tip": "string",
+          "ime": "Id"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "da",
+          "Tip": "OneToMany",
+          "Povezana Klasa": "TerminNastave"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "da",
+          "Tip": "OneToMany",
+          "Povezana Klasa": "NastavniMaterijal"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "da",
+          "Tip": "OneToMany",
+          "Povezana Klasa": "Angazovanje"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "TipNastave",
+      "Atributi": [
+        {
+          "anotacije": [
+            {
+              "anotacija": "@Id"
+            }
+          ],
+          "tip": "long",
+          "ime": "Id"
+        },
+        {
+          "tip": "string",
+          "ime": "naziv"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "TerminNastave"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "Angazovanje",
+      "Atributi": [
+        {
+          "tip": "date",
+          "ime": "pocetak"
+        },
+        {
+          "tip": "date",
+          "ime": "kraj"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "ManyToOne",
+          "Povezana Klasa": "TerminNastave"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "ManyToOne",
+          "Povezana Klasa": "RealizacijaPredmeta"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "TipAngazovanja"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Nastavnik"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "TipAngazovanja",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "naziv"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Angazovanje"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "Nastavnik",
+      "Super Klasa": "RegistrovaniKorisnik",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "biografija"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Angazovanje"
+        },
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Zvanje"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "NastavniMaterijal",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "naziv"
+        },
+        {
+          "tip": "string",
+          "ime": "opis"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "ManyToOne",
+          "Povezana Klasa": "RealizacijaPredmeta"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "ne",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "TipNastavnogMaterijala"
+        },
+        {
+          "Vrsta": "agregacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Datoteka"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToMany",
+          "Povezana Klasa": "TerminNastave"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "Datoteka",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "naziv"
+        },
+        {
+          "tip": "string",
+          "ime": "opis"
+        },
+        {
+          "tip": "string",
+          "ime": "url"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "agregacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "NastavniMaterijal"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "PravoPristupa"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "TipNastavnogMaterijala",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "naziv"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "ne",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "NastavniMaterijal"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "Zvanje",
+      "Atributi": [
+        {
+          "tip": "date",
+          "ime": "datumIzbora"
+        },
+        {
+          "tip": "date",
+          "ime": "datumPrestanka"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "kompozicija",
+          "Nullable": "ne",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Nastavnik"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "TipZvanja"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "NaucnaOblast"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "TipZvanja",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "naziv"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Zvanje"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "NaucnaOblast",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "naziv"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Zvanje"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "PravoPristupa",
+      "Atributi": [
+        {
+          "tip": "date",
+          "ime": "datumKreiranja"
+        },
+        {
+          "tip": "date",
+          "ime": "datumBrisanja"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "Datoteka"
+        },
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "RegistrovaniKorisnik"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "RegistrovaniKorisnik",
+      "Atributi": [
+        {
+          "tip": "string",
+          "ime": "ime"
+        },
+        {
+          "tip": "string",
+          "ime": "jmbg"
+        },
+        {
+          "tip": "string",
+          "ime": "korisnickoIme"
+        },
+        {
+          "tip": "string",
+          "ime": "lozinka"
+        }
+      ],
+      "Relacije": [
+        {
+          "Vrsta": "asocijacija",
+          "Nullable": "da",
+          "Tip": "OneToOne",
+          "Povezana Klasa": "PravoPristupa"
+        }
+      ]
+    },
+
+    {
+      "Klasa": "Student",
+      "Super Klasa": "RegistrovaniKorisnik",
+      "Atributi": [
+      ],
+      "Relacije": [
+      ]
+    },
+
+    {
+      "Klasa": "Administrator",
+      "Super Klasa": "RegistrovaniKorisnik",
+      "Atributi": [
+      ],
+      "Relacije": [
+      ]
+    },
+
+    {
+      "Klasa": "AdministrativniSluzbenik",
+      "Super Klasa": "RegistrovaniKorisnik",
+      "Atributi": [
+      ],
+      "Relacije": [
+      ]
+    }
+
+  ]
+}
